@@ -1,0 +1,11 @@
+{
+  "name": "through-a-crash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build/cut.py",
+    "dev": "npx --yes hyperframes@0.9.67 preview",
+    "check": "npx --yes hyperframes@0.9.67 check",
+    "render": "npx --yes hyperframes@0.9.67 render --quality delivery --fps 30 -o renders/through-a-crash.mp4"
+  }
+}
