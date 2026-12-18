@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repo holds Bitcoin Buddy's public media: the README, what we have posted, and the videos. It is public on GitHub. Private notes and decision memos live in the marketing repo, which has no remote. The pull request rules below follow [bitcoin-buddy-core](https://github.com/bitcoinbuddyhq/bitcoin-buddy-core/blob/main/AGENTS.md), adjusted for a repo with no code.
+This repo holds Bitcoin Buddy's public media: the README, what we have posted, and the videos. It is public on GitHub. The pull request rules below follow [bitcoin-buddy-core](https://github.com/bitcoinbuddyhq/bitcoin-buddy-core/blob/main/AGENTS.md), adjusted for a repo with no code.
 
 ## Pull requests
 
