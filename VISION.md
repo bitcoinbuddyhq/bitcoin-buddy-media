@@ -40,6 +40,8 @@ Selling is not a dirty word. Telling people only what they want to hear is. Hone
 
 Most bitcoiners who help a friend will never need the bot. The playbook is the core, and the bot is one tool.
 
+What comes next is in [ROADMAP.md](ROADMAP.md): material for the friend, a playbook for each country and community, and an open-source agent for hard questions.
+
 ## What we will not do
 
 - Promise returns.
