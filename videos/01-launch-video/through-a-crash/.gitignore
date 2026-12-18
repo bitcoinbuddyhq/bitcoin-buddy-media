@@ -1,0 +1,8 @@
+# Generated from build/cut.py
+/index.html
+/compositions/
+/assets/audio/
+
+# Local HyperFrames preview caches
+/.thumbnails/
+/.waveform-cache/
