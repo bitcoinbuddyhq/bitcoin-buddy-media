@@ -33,6 +33,7 @@ If you are the bitcoin friend in your circle, our DMs are open.
 ## In this repo
 
 - [VISION.md](VISION.md): why Bitcoin Buddy exists, and what it will not do.
+- [ROADMAP.md](ROADMAP.md): what comes next, in order.
 - [posts.md](posts.md): what we have posted.
 - [videos/01-launch-video/](videos/01-launch-video/): the launch video and its source.
 - [docs/history/](docs/history/): earlier versions of this page.
