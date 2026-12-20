@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; width: 1080px; height: 1080px; overflow: hidden; font-family: "Lato", sans-serif; }
+.stage { position: absolute; inset: 0; width: 1080px; height: 1080px; }
+.hdr { position: absolute; left: 68px; right: 68px; top: 68px; }
+.h1 { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 62px; line-height: 1.1; letter-spacing: 0.005em; }
+.sub { margin-top: 14px; font-family: "Lato", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.28; }
+.o { color: #f7931a; }
+.ol { color: #c76800; }
+.r { color: #e8534a; }
+
+      </style>
+      <div id="root" data-composition-id="gap" data-width="1080" data-height="1080">
+        <svg class="stage" data-layout-ignore viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1080" height="1080" fill="#141417"/>
+          <defs><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22.0" cy="22.0" r="1.7" fill="#23232a"/></pattern></defs><rect width="1080" height="1080" fill="url(#dots)"/>
+
+          <!-- Part A: Peer-to-peer person-to-person spread (0..4.6s) -->
+          <g id="g-p2p">
+            <path id="g-arc1" d="M 270 610 Q 540 430 810 610" fill="none" stroke="#f7931a" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" opacity="0"/>
+            <path id="g-arc2" d="M 270 610 Q 405 790 540 830" fill="none" stroke="#f7931a" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round" opacity="0"/>
+            <path id="g-arc3" d="M 810 610 Q 675 790 540 830" fill="none" stroke="#f7931a" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round" opacity="0"/>
+            <circle id="g-halo1" cx="270" cy="610" r="88" fill="none" stroke="#f7931a" stroke-width="4" opacity="0.35"/>
+            <circle id="g-halo2" cx="810" cy="610" r="88" fill="none" stroke="#f7931a" stroke-width="4" opacity="0"/>
+            <circle id="g-halo3" cx="540" cy="830" r="76" fill="none" stroke="#f7931a" stroke-width="4" opacity="0"/>
+            <circle cx="270" cy="610" r="72" fill="#1d1d22" stroke="#f7931a" stroke-width="5"/>
+            <circle id="g-c2" cx="810" cy="610" r="72" fill="#1d1d22" stroke="#3e424c" stroke-width="5"/>
+            <circle id="g-c3" cx="540" cy="830" r="62" fill="#1d1d22" stroke="#3e424c" stroke-width="5"/>
+            <g id="g-p1" transform="translate(270,616) scale(0.92)" opacity="1.0"><circle cx="0" cy="-42" r="24" fill="#9aa5b1"/><path d="M -44 38 C -44 -2, -26 -14, 0 -14 C 26 -14, 44 -2, 44 38 Z" fill="#f7931a"/></g>
+            <g id="g-p2" transform="translate(810,616) scale(0.92)" opacity="1.0"><circle cx="0" cy="-42" r="24" fill="#808996"/><path d="M -44 38 C -44 -2, -26 -14, 0 -14 C 26 -14, 44 -2, 44 38 Z" fill="#555c68"/></g>
+            <g id="g-p2o" transform="translate(810,616) scale(0.92)" opacity="0.0"><circle cx="0" cy="-42" r="24" fill="#9aa5b1"/><path d="M -44 38 C -44 -2, -26 -14, 0 -14 C 26 -14, 44 -2, 44 38 Z" fill="#f7931a"/></g>
+            <g id="g-p3" transform="translate(540,836) scale(0.78)" opacity="1.0"><circle cx="0" cy="-42" r="24" fill="#808996"/><path d="M -44 38 C -44 -2, -26 -14, 0 -14 C 26 -14, 44 -2, 44 38 Z" fill="#555c68"/></g>
+            <g id="g-p3o" transform="translate(540,836) scale(0.78)" opacity="0.0"><circle cx="0" cy="-42" r="24" fill="#9aa5b1"/><path d="M -44 38 C -44 -2, -26 -14, 0 -14 C 26 -14, 44 -2, 44 38 Z" fill="#f7931a"/></g>
+            <text x="270" y="726" text-anchor="middle" font-family="Lato" font-weight="700" font-size="26" fill="#b8c0cc">You</text>
+            <text x="810" y="726" text-anchor="middle" font-family="Lato" font-weight="700" font-size="26" fill="#b8c0cc">A friend</text>
+            <text id="g-lbl3" x="540" y="932" text-anchor="middle" font-family="Lato" font-weight="700" font-size="24" fill="#b8c0cc" opacity="0">Their friend</text>
+            <g transform="translate(270,610)">
+              <g id="g-coin" opacity="0">
+                <circle r="30" fill="#f7931a"/>
+                <text x="0" y="12" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#141417">₿</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Part B: Exchange fortress capture (4.6..10.5s) -->
+          <g id="g-exwrap" opacity="0">
+            <line id="g-fl0" x1="60" y1="360" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="541.2" stroke-dashoffset="541.2" stroke-linecap="round"/><circle id="g-fd0" cx="60" cy="360" r="11" fill="#f7931a" opacity="0"/><line id="g-fl1" x1="240" y1="320" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="417.3" stroke-dashoffset="417.3" stroke-linecap="round"/><circle id="g-fd1" cx="240" cy="320" r="11" fill="#f7931a" opacity="0"/><line id="g-fl2" x1="840" y1="320" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="417.3" stroke-dashoffset="417.3" stroke-linecap="round"/><circle id="g-fd2" cx="840" cy="320" r="11" fill="#f7931a" opacity="0"/><line id="g-fl3" x1="1020" y1="360" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="541.2" stroke-dashoffset="541.2" stroke-linecap="round"/><circle id="g-fd3" cx="1020" cy="360" r="11" fill="#f7931a" opacity="0"/><line id="g-fl4" x1="60" y1="860" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="541.2" stroke-dashoffset="541.2" stroke-linecap="round"/><circle id="g-fd4" cx="60" cy="860" r="11" fill="#f7931a" opacity="0"/><line id="g-fl5" x1="240" y1="960" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="461.0" stroke-dashoffset="461.0" stroke-linecap="round"/><circle id="g-fd5" cx="240" cy="960" r="11" fill="#f7931a" opacity="0"/><line id="g-fl6" x1="840" y1="960" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="461.0" stroke-dashoffset="461.0" stroke-linecap="round"/><circle id="g-fd6" cx="840" cy="960" r="11" fill="#f7931a" opacity="0"/><line id="g-fl7" x1="1020" y1="860" x2="540" y2="610" stroke="#3d424d" stroke-width="6" stroke-dasharray="541.2" stroke-dashoffset="541.2" stroke-linecap="round"/><circle id="g-fd7" cx="1020" cy="860" r="11" fill="#f7931a" opacity="0"/>
+            <g id="g-exbox">
+              <rect x="270" y="450" width="540" height="320" rx="22" fill="#1d1f26" stroke="#5b6270" stroke-width="6"/>
+              <rect x="270" y="450" width="540" height="72" rx="22" fill="#2a2d37"/>
+              <rect x="270" y="498" width="540" height="24" fill="#2a2d37"/>
+              <text x="540" y="500" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="34" letter-spacing="4" fill="#d0d6e0">BIG EXCHANGE</text>
+              <g id="g-st0" opacity="0">
+                <rect x="312" y="548" width="456" height="58" rx="12" fill="#2b1b1d" stroke="#e8534a" stroke-width="2.5"/>
+                <circle cx="348" cy="577" r="12" fill="none" stroke="#e8534a" stroke-width="3"/>
+                <rect x="342" y="573" width="12" height="8" rx="2" fill="#e8534a"/>
+                <text x="380" y="587" font-family="Lato" font-weight="800" font-size="25" fill="#ffffff">ASKS FOR YOUR ID</text>
+              </g>
+              <g id="g-st1" opacity="0">
+                <rect x="312" y="620" width="456" height="58" rx="12" fill="#2b1b1d" stroke="#e8534a" stroke-width="2.5"/>
+                <ellipse cx="348" cy="649" rx="14" ry="9" fill="none" stroke="#e8534a" stroke-width="3"/>
+                <circle cx="348" cy="649" r="4" fill="#e8534a"/>
+                <text x="380" y="659" font-family="Lato" font-weight="800" font-size="25" fill="#ffffff">WATCHES EVERY TRADE</text>
+              </g>
+              <g id="g-st2" opacity="0">
+                <rect x="312" y="692" width="456" height="58" rx="12" fill="#2b1b1d" stroke="#e8534a" stroke-width="2.5"/>
+                <rect x="338" y="718" width="20" height="16" rx="3" fill="#e8534a"/>
+                <path d="M 342 718 L 342 711 A 6 6 0 0 1 354 711 L 354 718" fill="none" stroke="#e8534a" stroke-width="3"/>
+                <text x="380" y="731" font-family="Lato" font-weight="800" font-size="25" fill="#ffffff">HOLDS THE COINS</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div id="g-h1" class="hdr" data-hold>
+          <div class="h1" style="color: #ffffff;">Bitcoin is peer-to-peer cash.</div>
+          <div class="sub o">It should spread person to person.</div>
+        </div>
+        <div id="g-h2" class="hdr" style="opacity: 0;" data-hold>
+          <div class="h1" style="color: #ffffff;">Instead, most people meet it</div>
+          <div class="h1 o">through big exchanges.</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          gsap.set("#g-h1", {opacity: 0, y: 18});
+          tl.fromTo("#g-h1", {opacity: 0, y: 18}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false}, 0.1);
+          tl.fromTo("#g-arc1", {opacity: 0}, {opacity: 0.85, duration: 0.4, ease: "power2.out", immediateRender: false}, 0.9);
+          tl.fromTo("#g-coin", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false}, 1.15);
+          tl.to("#g-coin", {x: 270, y: -95, duration: 0.52, ease: "power1.out"}, 1.4);
+          tl.to("#g-coin", {x: 540, y: 0, duration: 0.52, ease: "power1.in"}, 1.92);
+          tl.to("#g-coin", {opacity: 0, scale: 0.5, duration: 0.2}, 2.42);
+          tl.fromTo("#g-p2o", {opacity: 0}, {opacity: 1, duration: 0.3, immediateRender: false}, 2.4);
+          tl.fromTo("#g-halo2", {opacity: 0, scale: 0.8, transformOrigin: "810px 610px"}, {opacity: 0.45, scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false}, 2.4);
+          tl.to("#g-c2", {attr: {stroke: "#f7931a"}, duration: 0.3}, 2.4);
+          tl.fromTo(["#g-arc2", "#g-arc3"], {opacity: 0}, {opacity: 0.75, duration: 0.4, immediateRender: false}, 2.95);
+          tl.fromTo(["#g-p3o", "#g-lbl3"], {opacity: 0}, {opacity: 1, duration: 0.35, immediateRender: false}, 3.25);
+          tl.fromTo("#g-halo3", {opacity: 0, scale: 0.8, transformOrigin: "540px 830px"}, {opacity: 0.45, scale: 1, duration: 0.4, immediateRender: false}, 3.25);
+          tl.to("#g-c3", {attr: {stroke: "#f7931a"}, duration: 0.3}, 3.25);
+          tl.to(["#g-h1", "#g-p2p"], {opacity: 0, y: -16, duration: 0.35, ease: "power2.in"}, 4.55);
+          tl.fromTo("#g-h2", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false}, 4.9);
+          tl.fromTo("#g-exwrap", {opacity: 0}, {opacity: 1, duration: 0.25, immediateRender: false}, 4.9);
+          tl.fromTo("#g-exbox", {scale: 0.86, opacity: 0, transformOrigin: "540px 610px"}, {scale: 1, opacity: 1, duration: 0.45, ease: "expo.out", immediateRender: false}, 5.0);
+          tl.to("#g-fl0", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.05);
+          tl.fromTo("#g-fd0", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.40);
+          tl.to("#g-fd0", {x: 480, y: 250, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.55);
+          tl.to("#g-fl1", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.10);
+          tl.fromTo("#g-fd1", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.48);
+          tl.to("#g-fd1", {x: 300, y: 290, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.63);
+          tl.to("#g-fl2", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.15);
+          tl.fromTo("#g-fd2", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.56);
+          tl.to("#g-fd2", {x: -300, y: 290, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.71);
+          tl.to("#g-fl3", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.20);
+          tl.fromTo("#g-fd3", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.64);
+          tl.to("#g-fd3", {x: -480, y: 250, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.79);
+          tl.to("#g-fl4", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.25);
+          tl.fromTo("#g-fd4", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.72);
+          tl.to("#g-fd4", {x: 480, y: -250, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.87);
+          tl.to("#g-fl5", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.30);
+          tl.fromTo("#g-fd5", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.80);
+          tl.to("#g-fd5", {x: 300, y: -350, opacity: 0, duration: 1.4, ease: "power1.in"}, 5.95);
+          tl.to("#g-fl6", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.35);
+          tl.fromTo("#g-fd6", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.88);
+          tl.to("#g-fd6", {x: -300, y: -350, opacity: 0, duration: 1.4, ease: "power1.in"}, 6.03);
+          tl.to("#g-fl7", {attr: {"stroke-dashoffset": 0}, duration: 0.65, ease: "power2.out"}, 5.40);
+          tl.fromTo("#g-fd7", {opacity: 0, x: 0, y: 0}, {opacity: 0.9, duration: 0.15, immediateRender: false}, 5.96);
+          tl.to("#g-fd7", {x: -480, y: -250, opacity: 0, duration: 1.4, ease: "power1.in"}, 6.11);
+          tl.fromTo("#g-st0", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.32, ease: "expo.out", immediateRender: false}, 5.95);
+          tl.fromTo("#g-st1", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.32, ease: "expo.out", immediateRender: false}, 6.85);
+          tl.fromTo("#g-st2", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.32, ease: "expo.out", immediateRender: false}, 7.75);
+          window.__timelines["gap"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
