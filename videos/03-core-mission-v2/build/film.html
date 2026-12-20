@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-resolution="square">
+<head>
+  <meta charset="utf-8">
+  <title>Bitcoin Buddy | Their call</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box }
+    :root { --ink:#18171c; --orange:#ff9c22; --paper:#fff6e3; --rust:#b6450c; --red:#ff604c }
+    body { background:var(--ink); color:var(--paper); font:700 50px/1.16 Lato, sans-serif }
+    #film, .shot, .full { position:absolute; inset:0; width:1080px; height:1080px; overflow:hidden }
+    .shot { visibility:hidden; background:var(--ink) }
+    .paper { background:var(--paper); color:var(--ink) }
+    .headline, h1 { font:700 96px/1.09 Oswald, sans-serif; letter-spacing:-2.7px }
+    .center { text-align:center; width:100%; position:absolute; left:0 }
+    em { font-style:normal; color:var(--orange) }
+    .paper em { color:var(--rust) }
+  </style>
+  <link rel="stylesheet" href="build/film.css">
+</head>
+<body>
+<div id="film" data-composition-id="main" data-start="0" data-duration="55" data-width="1080" data-height="1080" data-fps="30">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#ffca65"/><stop offset=".49" stop-color="#ff8c19"/><stop offset="1" stop-color="#ae351d"/>
+      </linearGradient>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <rect width="3" height="8" fill="#18171b" opacity=".55"/>
+      </pattern>
+      <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <circle cx="4" cy="4" r="1.8" fill="#742d1b"/>
+      </pattern>
+      <clipPath id="bookslot"><rect x="0" y="306" width="1080" height="750"/></clipPath>
+      <clipPath id="horizon"><circle cx="540" cy="772" r="414"/></clipPath>
+      <pattern id="grid" width="110" height="110" patternUnits="userSpaceOnUse">
+        <path d="M110 0H0V110" stroke="#ffbba4" stroke-width="2" opacity=".22" fill="none"/>
+      </pattern>
+      <linearGradient id="loss" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ff5540" stop-opacity=".32"/><stop offset="1" stop-color="#ff3311" stop-opacity=".02"/>
+      </linearGradient>
+      <clipPath id="reveal"><rect id="crop" x="0" y="0" width="1080" height="1080"/></clipPath>
+      <g id="coin">
+        <circle r="66" fill="#ff8f0a" stroke="#17161c" stroke-width="9"/>
+        <circle r="56" fill="none" stroke="#fff0c2" stroke-width="3"/>
+        <path fill="#17161c" transform="rotate(12)" fill-rule="evenodd" d="M-24 -30H-13V-40H-6V-30H1V-40H8V-30Q30 -29 28 -14Q28 -5 18 -2Q32 1 30 13Q29 30 8 30V40H1V30H-6V40H-13V30H-24V21H-18V-21H-24Z M-6 -21V-5H4Q15 -5 15 -13Q15 -21 4 -21Z M-6 4V21H6Q18 21 18 12Q18 4 6 4Z"/>
+      </g>
+      <g id="bb">
+        <rect width="118" height="118" rx="26" fill="#ff9d21"/>
+        <text x="57" y="88" font-family="Oswald" font-weight="700" font-size="76" text-anchor="middle" fill="#18171b" letter-spacing="-3">BB</text>
+      </g>
+    </defs>
+  </svg>
+  <section id="intro" class="shot">
+    <svg id="table" class="full" viewBox="0 0 1080 1080">
+      <g id="cafe">$cafe</g>
+      <path id="arc" d="M370 717 Q528 381 710 717" fill="none" stroke="#412423" stroke-width="5" stroke-dasharray="10 14"/>
+      <g id="transfer"><use href="#coin"/></g>
+      <g clip-path="url(#bookslot)"><g id="library">$books</g></g>
+    </svg>
+    <h1 id="hook" class="center">You helped a friend<br><em>buy bitcoin.</em></h1>
+    <h1 id="flashback" class="center">Did you explain <em>the risks?</em></h1>
+    <h1 id="lecture" class="center" style="top:56px;font-size:95px">Or the history<br><em>of money?</em></h1>
+  </section>
+  <section id="crash" class="shot">
+    <h1 id="later" class="center">Six months later.</h1>
+    <h1 id="fall" class="center">−70%</h1>
+    <svg class="full" viewBox="0 0 1080 1080">
+      <rect y="520" width="1080" height="560" fill="url(#grid)"/>
+      <g clip-path="url(#reveal)">
+        <path fill="url(#loss)" d="M-5 605L77 577 146 634 167 608 254 660 338 542 426 599 506 564 556 621 582 600 685 819 734 743 806 895 854 859 957 956V1080H-5Z"/>
+        <path id="redline" stroke-width="16" stroke-linejoin="round" fill="none" stroke="#ff614c" d="M-5 605L77 577 146 634 167 608 254 660 338 542 426 599 506 564 556 621 582 600 685 819 734 743 806 895 854 859 957 956"/>
+      </g>
+      <circle id="ring" opacity="0" cx="957" cy="956" r="27" fill="none" stroke="#ff7460" stroke-width="5"/>
+      <circle id="dot" cx="957" cy="956" r="22" fill="#ff614c" stroke="#ffe3d9" stroke-width="6"/>
+    </svg>
+  </section>
+  <section id="night" class="shot">
+    <div id="clock" class="center time">12:07 AM</div>
+    <div id="incoming">
+      $friend
+      <div class="typing"><i></i><i></i><i></i></div>
+      <div class="msg"><div id="sender">Your friend</div>Bro, what the fuck<br>do I do now?</div>
+    </div>
+    <h1 id="ready" class="center">Were they ready<br><em>for this?</em></h1>
+  </section>
+  <section id="rewind" class="shot">
+    <svg width="260" height="145" viewBox="0 0 260 145">
+      <path fill="#18171c" d="M0 72L123 0V145Z M135 72L258 0V145Z"/>
+    </svg>
+    <h1>Six months earlier.</h1>
+  </section>
+  <section id="punch" class="shot">
+    <div class="headline">Normies<br>aren’t dumb.<em>Our pitch is.</em></div>
+    <svg id="ink" width="930" height="100"><path d="M10 75 Q370 3 926 15 Q355 48 10 88Z" fill="#ff9c22"/></svg>
+  </section>
+  <section id="people" class="shot paper">
+    <svg id="friends" width="1080" height="1080" viewBox="0 0 1080 1080">
+      <use href="#cafe" transform="translate(-85 0) scale(1.16)"/>
+    </svg>
+    <div id="fifty" class="story"><h1>One bitcoiner helped<em>50+ people</em>buy their first bitcoin.</h1></div>
+    <div id="twenty" class="story"><h1>Another helped<em>about 20 friends.</em><span id="still">They’re all still friends.</span></h1></div>
+  </section>
+  <section id="example" class="shot paper">
+    <div class="center headline">Try this before they buy</div>
+    <svg width="1080" height="190"><path id="rule" fill="#efa023" d="M164 170 Q493 141 916 160 Q469 163 164 181Z"/></svg>
+    <div class="row sent" id="msg1">$you<div class="msg">If your $$100 turned into<br>$$30, would you be okay?</div></div>
+    <div class="row" id="msg2">$friend<div class="msg">I’d lose sleep over that.</div></div>
+    <div class="row sent" id="msg3">$you<div class="msg">We can wait.</div></div>
+    <div id="response" class="typing"><i></i><i></i><i></i></div>
+    <div class="row" id="msg4">$friend<div class="msg">I’m good with $$10.</div></div>
+  </section>
+  <section id="mission" class="shot paper">
+    <h1 id="collect" class="center">We’re turning their stories<br><em>into a playbook.</em></h1>
+    <h1 id="why" class="center">So your friend can make<br><em>their own call.</em></h1>
+    <div id="folio">
+      <svg id="coverArt" viewBox="0 0 1080 1080"><use href="#cafe"/></svg>
+      <div id="coverTitle" class="headline">Bitcoin Buddy<small>The playbook</small></div>
+    </div>
+  </section>
+  <section id="call" class="shot">
+    <div id="brand" class="headline"><svg width="102" height="102" viewBox="0 0 118 118"><use href="#bb"/></svg>Bitcoin Buddy</div>
+    <h1 class="center">Helped a friend<br>through a crash?</h1>
+    <div class="center ask">Tell us your story.</div>
+    <div id="handle" class="center headline">DM @bitcoinbuddyhq</div>
+  </section>
+  <canvas id="grain" class="full" width="1080" height="1080"></canvas>
+  <audio id="score" class="clip" src="assets/audio/score.wav" data-start="0" data-duration="55" data-track-index="2" data-volume="1"></audio>
+</div>
+<script src="build/motion.js"></script>
+</body>
+</html>

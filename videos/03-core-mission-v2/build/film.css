@@ -1,0 +1,63 @@
+#intro { visibility:visible; background:radial-gradient(ellipse at 55% 72%,#552e24 0%,#201b20 53%,#121319 87%) }
+#hook { top:55px; font-size:99px }
+#hook em { display:inline-block; font-size:139px }
+#flashback { top:72px; font-size:96px }
+#flashback em { display:block }
+#crash { background:radial-gradient(ellipse at 72% 86%,#491d22,#18151b 68%) }
+#later { top:102px; font-size:84px }
+#fall { top:195px; font-size:229px; color:var(--red); letter-spacing:-9px }
+#redline { filter:drop-shadow(0 3px 12px #ff301057) }
+#night { background:linear-gradient(175deg,#22222e 0%,#111118 100%) }
+.avatar { width:116px; height:116px; flex:none; border-radius:50%; overflow:hidden }
+.time { font:700 38px/1 Lato, sans-serif; letter-spacing:2px; color:#c1bec5 }
+#clock { top:166px }
+#incoming { position:absolute; left:76px; top:270px; display:flex; gap:26px; align-items:flex-start }
+#incoming .avatar { margin-top:6px; width:138px; height:138px }
+.msg { border-radius:54px 54px 54px 9px; font:700 61px/1.16 Lato, sans-serif; padding:37px 46px; max-width:724px }
+#incoming .msg { width:744px; max-width:744px; background:#353540; font-size:76px; letter-spacing:-1px }
+#sender { color:#ffb056; font-size:46px; font-weight:900; margin-bottom:14px }
+.typing { position:absolute; display:flex; align-items:center; gap:16px; height:100px; background:#353540; padding:24px 35px; border-radius:55px 55px 55px 10px }
+.typing i { display:block; width:21px; height:21px; border-radius:50%; background:#dad9df }
+#incoming .typing { left:164px; top:35px }
+#ready { top:695px; font-size:105px }
+#rewind { display:flex; align-items:center; justify-content:center; flex-direction:column; background:var(--orange); color:var(--ink) }
+#rewind h1 { margin-top:40px; font-size:99px }
+#punch { background:#16151b }
+#punch .headline { position:absolute; top:185px; left:84px; font-size:151px; line-height:1.03; letter-spacing:-5px }
+#punch em { display:block; font-size:166px; margin-top:18px }
+#ink { position:absolute; left:72px; top:710px }
+#people { background:var(--paper); color:var(--ink) }
+.story { position:absolute; inset:0; text-align:center }
+.story h1 { position:absolute; top:103px; width:100%; font-size:80px; line-height:1.18 }
+.story em { display:block; font-size:140px; margin:6px 0 10px }
+#twenty h1 { font-size:82px }
+#twenty em { font-size:131px }
+#still { display:inline-block; margin-top:23px; font:900 56px/1.15 Lato,sans-serif; letter-spacing:-2px }
+#friends { position:absolute; bottom:-148px; left:0 }
+#example { background:#fdf5e6 }
+#example .headline { font-size:77px; letter-spacing:-2px; top:60px }
+.row { display:flex; position:absolute; align-items:flex-end; gap:20px; left:65px }
+.row.sent { flex-direction:row-reverse; right:65px; left:auto }
+.row .msg { background:#e9dfcf; padding:28px 42px; font-size:55px; letter-spacing:-1px; line-height:1.17 }
+.row.sent .msg { background:#25232a; color:var(--paper); border-radius:54px 54px 9px 54px }
+.row .avatar { height:104px; width:104px }
+#msg1 { top:211px }
+#msg2 { top:436px }
+#msg3 { top:601px }
+#msg4 { top:767px }
+#msg4 .msg { background:#ffc263 }
+#response { left:188px; top:800px; background:#e9dfcf }
+#response i { background:#867c70 }
+#mission h1 { top:64px; font-size:85px; line-height:1.14 }
+#mission h1 em { font-size:106px }
+#folio { position:absolute; left:157px; top:393px; width:770px; height:885px; transform:rotate(-6deg); background:#232128; border-radius:12px 34px 34px 12px; box-shadow:10px 14px 0 #e59946,16px 23px 0 #191820,27px 41px 44px #54200038; color:var(--paper); overflow:hidden }
+#folio::before { content:""; position:absolute; inset:0; width:52px; background:linear-gradient(90deg,#111017,#403c41 75%,#121115 90%,#1a191d) }
+#coverArt { position:absolute; bottom:131px; left:37px; width:735px; height:735px }
+#coverTitle { position:absolute; left:94px; top:58px; font-size:97px }
+#coverTitle small { display:block; margin-top:12px; font-size:65px; letter-spacing:-1px; color:var(--orange) }
+#call { background:#19181e }
+#call h1 { top:285px; font-size:110px }
+#call .ask { top:625px; font:900 64px/1.1 Lato,sans-serif; letter-spacing:-2px }
+#brand { position:absolute; top:95px; width:100%; display:flex; gap:23px; align-items:center; justify-content:center; font-size:63px; letter-spacing:-1px }
+#handle { top:784px; font-size:80px; color:var(--orange); letter-spacing:-1px }
+#grain { pointer-events:none; opacity:.065; mix-blend-mode:overlay }
