@@ -36,5 +36,5 @@ If you are the bitcoin friend in your circle, our DMs are open.
 - [ROADMAP.md](ROADMAP.md): what comes next, in order.
 - [posts.md](posts.md): what we have posted.
 - [videos/01-launch-video/](videos/01-launch-video/): the launch video and its source.
-- [videos/02-core-mission/](videos/02-core-mission/): the core mission video and its source.
+- [videos/02-playbook/](videos/02-playbook/): the core mission video and its source.
 - [docs/history/](docs/history/): earlier versions of this page.

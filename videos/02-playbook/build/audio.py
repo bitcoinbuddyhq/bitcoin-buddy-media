@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic procedural audio generator for Bitcoin Buddy 02-core-mission (85.0s).
+"""Deterministic procedural audio generator for Bitcoin Buddy 02-playbook (85.0s).
 
 Generates two stereo 44.1 kHz music beds in assets/audio/ and nine crisp SFX in
 assets/sfx/ (including cold-gas thruster burst for the flying car demo).

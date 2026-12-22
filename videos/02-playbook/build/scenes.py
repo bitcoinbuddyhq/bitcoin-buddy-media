@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scene generator for Bitcoin Buddy 02-core-mission (85.0s, 1080x1080 square).
+"""Scene generator for Bitcoin Buddy 02-playbook (85.0s, 1080x1080 square).
 
 Hybrid aesthetic:
   - Scenes 01-02 (0..31s): dark charcoal ground (#141417), bold white + orange typography
