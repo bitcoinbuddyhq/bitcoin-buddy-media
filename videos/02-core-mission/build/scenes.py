@@ -675,21 +675,32 @@ def build_04_playbook():
             f'</g>'
         )
 
-    # Understanding grows while they hold: DAY 1 first small buy, YEAR 2 learning, YEAR 6 one full cycle, YEAR 8 conviction
+    # Understanding grows while they hold: DAY 1 first small buy, YEAR 2 learning, YEAR 6 one full cycle, YEAR 8 conviction.
+    # The rings say when, the cards say what.
     rcx, rcy = 308, 668
     milestones = [
-        (0, 56, BTC, BTC, False, 822, "DAY 1", "First small buy"),
-        (1, 118, "#ffd9a8", BTC, False, 704, "YEAR 2", "Learning"),
-        (2, 180, "#ffebd0", BTC, False, 586, "YEAR 6", "Seen one full cycle"),
-        (3, 242, "#fff7eb", BTC, True, 468, "YEAR 8", "Conviction"),
+        (0, 56, BTC, BTC, False, 822, "First small buy"),
+        (1, 118, "#ffd9a8", BTC, False, 704, "Learning"),
+        (2, 180, "#ffebd0", BTC, False, 586, "Seen one full cycle"),
+        (3, 242, "#fff7eb", BTC, True, 468, "Conviction"),
     ]
     rings_svg = []
-    for m_idx, rad, rfill, rstroke, dashed, _, _, _ in reversed(milestones):
+    for m_idx, rad, rfill, rstroke, dashed, _, _ in reversed(milestones):
         dash_attr = ' stroke-dasharray="10 8"' if dashed else ""
         sw = 4 if dashed else (5 if m_idx in (1, 2) else 0)
         rings_svg.append(
             f'<circle id="{p}-kr{m_idx}" cx="{rcx}" cy="{rcy}" r="{rad}" fill="{rfill}" stroke="{rstroke}" stroke-width="{sw}"{dash_attr} opacity="0"/>'
         )
+    # DAY 1 sits under the ₿ in the center; each year sits at the top of its own ring
+    ring_labels_svg = [
+        f'<text id="{p}-kl{m_idx}" x="{rcx}" y="{ly}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="{fs}" fill="{INK}" opacity="0">{when}</text>'
+        for m_idx, ly, fs, when in [
+            (0, rcy + 29, 26, "DAY 1"),
+            (1, rcy - 87 + 11, 30, "YEAR 2"),
+            (2, rcy - 149 + 11, 30, "YEAR 6"),
+            (3, rcy - 211 + 11, 30, "YEAR 8"),
+        ]
+    ]
     ring_anchors = [
         (308 + 56 * math.cos(math.radians(52)), 668 + 56 * math.sin(math.radians(52))),
         (308 + 118 * math.cos(math.radians(16)), 668 + 118 * math.sin(math.radians(16))),
@@ -697,22 +708,18 @@ def build_04_playbook():
         (308 + 242 * math.cos(math.radians(-46)), 668 + 242 * math.sin(math.radians(-46))),
     ]
     cards_out_svg = []
-    for m_idx, _, _, _, _, cy_card, badge, desc in milestones:
+    for m_idx, _, _, _, _, cy_card, desc in milestones:
         ax, ay = ring_anchors[m_idx]
         is_top = (m_idx == 3)
         card_bg = INK if is_top else WHITE
         card_stroke = BTC if is_top else "#d1d5db"
-        badge_bg = BTC if is_top else INK
-        badge_fg = INK if is_top else BTC
         desc_fg = WHITE if is_top else INK
         cards_out_svg.append(
             f'<g id="{p}-km{m_idx}" opacity="0">'
             f'<path d="M {ax:.1f} {ay:.1f} L 580 {cy_card} L 604 {cy_card}" fill="none" stroke="{BTC}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="6" fill="{INK}" stroke="{WHITE}" stroke-width="2"/>'
             f'<rect x="604" y="{cy_card - 44}" width="408" height="88" rx="18" fill="{card_bg}" stroke="{card_stroke}" stroke-width="3.5"/>'
-            f'<rect x="622" y="{cy_card - 22}" width="104" height="44" rx="10" fill="{badge_bg}"/>'
-            f'<text x="674" y="{cy_card + 9}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="25" fill="{badge_fg}">{badge}</text>'
-            f'<text x="742" y="{cy_card + 9}" font-family="Lato" font-weight="800" font-size="25" fill="{desc_fg}">{desc}</text>'
+            f'<text x="640" y="{cy_card + 11}" font-family="Lato" font-weight="800" font-size="32" fill="{desc_fg}">{desc}</text>'
             f'</g>'
         )
 
@@ -748,7 +755,8 @@ def build_04_playbook():
           <!-- Part C (8.5..14.8s): Understanding grows while they hold -->
           <g id="{p}-out" opacity="0">
             {''.join(rings_svg)}
-            <text id="{p}-kbtc" x="{rcx}" y="{rcy + 18}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="52" fill="{WHITE}" opacity="0">₿</text>
+            <text id="{p}-kbtc" x="{rcx}" y="{rcy - 2}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="44" fill="{WHITE}" opacity="0">₿</text>
+            {''.join(ring_labels_svg)}
             {''.join(cards_out_svg)}
           </g>
         </svg>
@@ -798,13 +806,17 @@ def build_04_playbook():
         f'tl.to(["#{p}-hp", "#{p}-play"], {{opacity: 0, duration: 0.3}}, 8.2);',
         f'tl.fromTo("#{p}-ho", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false}}, 8.5);',
         f'tl.fromTo("#{p}-out", {{opacity: 0}}, {{opacity: 1, duration: 0.25, immediateRender: false}}, 8.55);',
-        f'tl.fromTo(["#{p}-kr0", "#{p}-kbtc"], {{opacity: 0, scale: 0.4, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false}}, 8.85);',
+        f'tl.fromTo(["#{p}-kr0", "#{p}-kbtc", "#{p}-kl0"], {{opacity: 0, scale: 0.4, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false}}, 8.85);',
         f'tl.fromTo("#{p}-km0", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 8.98);',
+        # Each year fades in at its final spot once its ring has nearly grown, so it never crosses the label inside it
         f'tl.fromTo("#{p}-kr1", {{opacity: 0, scale: 0.5, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.38, ease: "power2.out", immediateRender: false}}, 9.6);',
+        f'tl.fromTo("#{p}-kl1", {{opacity: 0}}, {{opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false}}, 9.82);',
         f'tl.fromTo("#{p}-km1", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 9.73);',
         f'tl.fromTo("#{p}-kr2", {{opacity: 0, scale: 0.65, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false}}, 10.4);',
+        f'tl.fromTo("#{p}-kl2", {{opacity: 0}}, {{opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false}}, 10.62);',
         f'tl.fromTo("#{p}-km2", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 10.53);',
         f'tl.fromTo("#{p}-kr3", {{opacity: 0, scale: 0.72, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.44, ease: "power2.out", immediateRender: false}}, 11.2);',
+        f'tl.fromTo("#{p}-kl3", {{opacity: 0}}, {{opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false}}, 11.42);',
         f'tl.fromTo("#{p}-km3", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.36, ease: "back.out(1.4)", immediateRender: false}}, 11.33);',
     ])
     return wrap_scene("playbook", "", svg, js)
