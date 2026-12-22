@@ -1,6 +1,6 @@
 # Bitcoin Buddy · Their call
 
-[Watch the 55-second film](renders/bitcoin-buddy-core-mission-v2.mp4) · 1080 × 1080 · 30 fps · stereo
+[Watch the 55-second film](renders/their-call.mp4) · 1080 × 1080 · 30 fps · stereo
 
 Two friends meet for coffee. Six months later, one messages the other just after midnight. The film rewinds to ask what the other friend could have said before that first purchase.
 
