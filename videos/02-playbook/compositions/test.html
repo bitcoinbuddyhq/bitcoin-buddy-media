@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; width: 1080px; height: 1080px; overflow: hidden; font-family: "Lato", sans-serif; }
+.stage { position: absolute; inset: 0; width: 1080px; height: 1080px; }
+.hdr { position: absolute; left: 68px; right: 68px; top: 68px; }
+.h1 { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 62px; line-height: 1.1; letter-spacing: 0.005em; }
+.sub { margin-top: 14px; font-family: "Lato", sans-serif; font-weight: 700; font-size: 32px; line-height: 1.28; }
+.o { color: #f7931a; }
+.ol { color: #c76800; }
+.r { color: #e8534a; }
+
+      </style>
+      <div id="root" data-composition-id="test" data-width="1080" data-height="1080">
+        <svg class="stage" data-layout-ignore viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1080" height="1080" fill="#ffffff"/>
+          <defs><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22.0" cy="22.0" r="1.8" fill="#e4e6eb"/></pattern></defs><rect width="1080" height="1080" fill="url(#dots)"/>
+
+          <circle id="ts-ring" cx="540" cy="600" r="30" fill="none" stroke="#d93829" stroke-width="36" opacity="0"/>
+          <g id="ts-crash" opacity="0">
+            <rect x="330" y="510" width="420" height="180" rx="90" fill="#d93829"/>
+            <text x="540" y="644" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="126" fill="#ffffff">-70%</text>
+          </g>
+
+          <g id="ts-cards" opacity="0">
+            <g id="ts-ca">
+              <rect x="110" y="380" width="860" height="190" rx="26" fill="#ededf0" stroke="#cbd5e1" stroke-width="4"/>
+              <text x="164" y="468" font-family="Lato" font-weight="800" font-size="40" fill="#1b1b1f">"Because you told me to."</text>
+              <text x="164" y="520" font-family="Lato" font-weight="700" font-size="26" fill="#4b5563">Borrowed conviction breaks in a bear market.</text>
+              <line id="ts-strike" x1="145" y1="455" x2="660" y2="455" stroke="#d93829" stroke-width="10" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>
+              <g transform="translate(812, 434) rotate(-6)">
+                <g id="ts-fail" opacity="0">
+                  <rect x="-125" y="-32" width="250" height="64" rx="12" fill="#d93829"/>
+                  <text x="0" y="12" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="32" letter-spacing="1.5" fill="#ffffff">DOES NOT COUNT</text>
+                </g>
+              </g>
+            </g>
+
+            <g id="ts-cb" opacity="0">
+              <rect x="110" y="620" width="860" height="210" rx="26" fill="#1b1b1f" stroke="#f7931a" stroke-width="6"/>
+              <circle cx="182" cy="725" r="34" fill="#1e8755"/>
+              <path d="M 167 725 L 178 737 L 199 712" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="242" y="712" font-family="Oswald" font-weight="700" font-size="44" fill="#ffffff">"I understand it. My own choice."</text>
+              <text x="242" y="766" font-family="Lato" font-weight="700" font-size="27" fill="#f7931a">That is the standard.</text>
+            </g>
+          </g>
+        </svg>
+
+        <div id="ts-h1" class="hdr" style="opacity: 0;" data-hold>
+          <div class="h1" style="color: #1b1b1f;">After a crash, ask your friend</div>
+          <div class="h1 ol">why they still hold.</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#ts-h1", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false}, 0.1);
+          tl.fromTo("#ts-crash", {opacity: 0, scale: 1.5, svgOrigin: "540 600"}, {opacity: 1, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false}, 0.35);
+          tl.fromTo("#ts-ring", {opacity: 0.9, attr: {r: 30, "stroke-width": 36}}, {opacity: 0, attr: {r: 520, "stroke-width": 6}, duration: 1.2, ease: "power2.out", immediateRender: false}, 0.4);
+          tl.to("#ts-crash", {opacity: 0, scale: 0.8, svgOrigin: "540 600", duration: 0.3}, 2.4);
+          tl.fromTo("#ts-cards", {opacity: 0}, {opacity: 1, duration: 0.25, immediateRender: false}, 2.7);
+          tl.fromTo("#ts-ca", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false}, 2.7);
+          tl.to("#ts-strike", {attr: {"stroke-dashoffset": 0}, duration: 0.28, ease: "power2.out"}, 3.95);
+          tl.fromTo("#ts-fail", {opacity: 0, scale: 1.35}, {opacity: 1, scale: 1, duration: 0.26, ease: "expo.out", immediateRender: false}, 4.15);
+          tl.to("#ts-ca", {opacity: 0.46, duration: 0.35}, 4.75);
+          tl.fromTo("#ts-cb", {opacity: 0, y: 28, scale: 0.95, transformOrigin: "540px 725px"}, {opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.4)", immediateRender: false}, 5.05);
+          window.__timelines["test"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

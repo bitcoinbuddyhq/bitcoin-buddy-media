@@ -1,0 +1,11 @@
+{
+  "name": "02-playbook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build/audio.py && python3 build/scenes.py",
+    "dev": "npx --yes hyperframes@0.9.104 preview",
+    "check": "npx --yes hyperframes@0.9.104 check",
+    "render": "npx --yes hyperframes@0.9.104 render -o renders/bitcoin-buddy-playbook.mp4"
+  }
+}
