@@ -1,6 +1,6 @@
-# Core mission video
+# Playbook video
 
-Watch it: [bitcoin-buddy-core-mission.mp4](renders/bitcoin-buddy-core-mission.mp4) (85 seconds, 1080x1080 square).
+Watch it: [bitcoin-buddy-playbook.mp4](renders/bitcoin-buddy-playbook.mp4) (85 seconds, 1080x1080 square).
 
 Made with [HyperFrames](https://hyperframes.heygen.com). Two generator scripts produce all assets and compositions:
 
