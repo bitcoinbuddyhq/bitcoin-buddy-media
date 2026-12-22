@@ -238,12 +238,13 @@ func bb(_ x:D,_ y:D,_ r:D){
         label("BB",0,26,73,heavy,0x101422,0.5,-6.4)
     }
 }
+// A generic message icon, not an app's logo.
 func chatBadge(_ x:D,_ y:D,_ r:D) {
     layer(x,y,r/20){
         disc(0,0,20,blue)
-        disc(0,0,11,white)
-        poly([(-11,11),(-8,2),(-2,8)],white)
-        g.saveGState();g.setLineDash(phase:0,lengths:[2.3,3.15]);circle(0,0,14.4,white,1.25);g.restoreGState()
+        box(-11.5,-10,23,16,4.5,white)
+        poly([(-7,5),(1,5),(-7,12)],white)
+        line(-6,-4.6,6,-4.6,2.2,blue);line(-6,0.6,2,0.6,2.2,blue)
     }
 }
 func alert(_ n:Int,_ y:D,_ zoom:D,_ a:D){
@@ -354,15 +355,13 @@ func composer(_ text:String=""){
 // These line breaks are shared by the draft, the confirmation and Mum’s chat.
 let announcement = [
     "I’m up. I’m following the crash.",
-    "The rumours about quantum",
-    "computers threatening Bitcoin",
-    "are still unconfirmed.",
+    "I don’t know yet what caused it.",
     "I’ll keep you posted.",
     "Call me if you’re worried."
 ]
-let announceWidth:D = 883, announceHeight:D = 458
-let lineStarts:[D] = [16.08,17.20,17.99,18.79,19.74,20.36]
-let lineEnds:[D] = [16.88,17.96,18.76,19.41,20.33,21.04]
+let announceWidth:D = 883, announceHeight = 92+61*D(announcement.count)
+let lineStarts:[D] = [16.08,17.20,19.74,20.36]
+let lineEnds:[D] = [16.88,18.50,20.33,21.04]
 
 func announcementBubble(_ y:D, _ stamp:String, _ t:D? = nil) {
     // Hold the completed lines while the rest of the message is typed.
@@ -413,11 +412,12 @@ func bot(_ t:D) {
     let scroll3=out(t,23.12,0.43), scroll4=out(t,25.07,0.31)
     let confirm=["3/3 Confirm this announcement.","Announcement:"] + announcement +
                 ["No file","Recipients: 12","1. Confirm","0. Go back"]
-    let row:D=46, confirmHeight=D(confirm.count)*row+48
-    let confirmY:D=1316
-    // Land between lines of the previous message while the menu is open.
-    let travel=298*scroll1 + 119*scroll2 + (confirmHeight+20)*scroll3 + 119*scroll4
-        + 26*(scroll1-scroll3)
+    let row:D=52, confirmHeight=D(confirm.count)*row+48
+    let fileY=441+announceHeight, skipY=fileY+298, confirmY=skipY+119
+    // Each reply lands with its bottom edge at 879, just above the composer.
+    // While the file menu is open, the first prompt sits fully under the header.
+    let travel=(fileY+278-879)*scroll1 + 119*scroll2 + (confirmHeight+20)*scroll3 + 119*scroll4
+        + 36*(scroll1-scroll3)
     layer {
         g.clip(to:rect(0,184,1080,728))
         layer(0,35*(1-out(t,15.68,0.52))-travel) {
@@ -425,8 +425,8 @@ func bot(_ t:D) {
             layer(0,35*(1-out(t,16.00)),1,ease(t,16.00,16.18)) {
                 announcementBubble(421,"2:14 AM",t)
             }
-            if t>=21.82 {bubble(false,899,785,278,["2/3 Add a file? You can skip it.","1. Enter","2. Skip","0. Go back"],48,56)}
-            if t>=22.72 {bubble(true,1197,126,99,["2"],54,56)}
+            if t>=21.82 {bubble(false,fileY,785,278,["2/3 Add a file? You can skip it.","1. Enter","2. Skip","0. Go back"],48,56)}
+            if t>=22.72 {bubble(true,skipY,126,99,["2"],54,56)}
             if t>=23.12 {
                 bubble(false,confirmY,845,confirmHeight,confirm,42,row)
                 let hl=out(t,23.61,0.47)
@@ -516,17 +516,22 @@ func mum(_ t:D) {
     let indicatorStart:D=30.05, first=conversation[0].at
     let gap:D=18
     let dots=out(t,indicatorStart,0.38)*(1-out(t,first,0.39))
-    var shift=113*dots
+    let sentBottom=435+announceHeight
+    // Scroll only once the chat reaches the composer.
+    var shift=113*dots-(893-sentBottom)
     for m in conversation {shift+=(m.height+gap)*out(t,m.at,0.39)}
     // Keep the prior line clear of the header between Mum’s second and third texts.
     shift+=26*(out(t,conversation[1].at,0.39)-out(t,conversation[2].at,0.39))
+    // Keep a whole line of her opening text in view under her first reply.
+    shift+=14*(out(t,first,0.39)-out(t,conversation[1].at,0.39))
+    shift=max(0,shift)
     layer {
         g.clip(to:rect(0,184,1080,727))
         layer(0,-shift) {
             bubble(false,209,685,204,asks[0].components(separatedBy:"\n"),53,62,"2:13 AM")
             announcementBubble(435,"2:17 AM")
             if dots>0.01 {
-                layer(54,909,0.85+0.15*dots,dots) {
+                layer(54,sentBottom+16,0.85+0.15*dots,dots) {
                     box(0,0,175,97,48,0x2a3550)
                     for i in 0..<3 {
                         let v=0.5+0.5*sin((t-indicatorStart)*10-D(i)*1.8)
@@ -534,7 +539,7 @@ func mum(_ t:D) {
                     }
                 }
             }
-            var y:D=893+gap
+            var y=sentBottom+gap
             for m in conversation where t>=m.at {
                 let textWidth=m.words.map{width($0,m.size,regular,-0.45)}.max()!
                 let w=min(931,textWidth+84+(m.withHeart ? 73:0))

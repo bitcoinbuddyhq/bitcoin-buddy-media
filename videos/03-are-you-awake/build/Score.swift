@@ -104,7 +104,7 @@ for (i,unit) in sections.enumerated(){
     tap(t,0.132)
 }
 // Short phrases leave space between the sentences of the announcement.
-for (start,end) in [(16.08,16.88),(17.20,19.41),(19.74,21.04)] {
+for (start,end) in [(16.08,16.88),(17.20,18.50),(19.74,21.04)] {
     for time in stride(from:start,to:end,by:0.055) {
         key(time+random()*0.009,0.026+0.015*random(),380+91*random())
     }
