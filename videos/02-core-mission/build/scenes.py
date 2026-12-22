@@ -675,16 +675,16 @@ def build_04_playbook():
             f'</g>'
         )
 
-    # Understanding grows in order, with no dates: first small buy, learning, one full cycle, conviction
+    # Understanding grows while they hold: DAY 1 first small buy, YEAR 2 learning, YEAR 6 one full cycle, YEAR 8 conviction
     rcx, rcy = 308, 668
     milestones = [
-        (0, 56, BTC, BTC, False, 822, "First small buy"),
-        (1, 118, "#ffd9a8", BTC, False, 704, "Learning"),
-        (2, 180, "#ffebd0", BTC, False, 586, "Seen one full cycle"),
-        (3, 242, "#fff7eb", BTC, True, 468, "Conviction"),
+        (0, 56, BTC, BTC, False, 822, "DAY 1", "First small buy"),
+        (1, 118, "#ffd9a8", BTC, False, 704, "YEAR 2", "Learning"),
+        (2, 180, "#ffebd0", BTC, False, 586, "YEAR 6", "Seen one full cycle"),
+        (3, 242, "#fff7eb", BTC, True, 468, "YEAR 8", "Conviction"),
     ]
     rings_svg = []
-    for m_idx, rad, rfill, rstroke, dashed, _, _ in reversed(milestones):
+    for m_idx, rad, rfill, rstroke, dashed, _, _, _ in reversed(milestones):
         dash_attr = ' stroke-dasharray="10 8"' if dashed else ""
         sw = 4 if dashed else (5 if m_idx in (1, 2) else 0)
         rings_svg.append(
@@ -697,18 +697,22 @@ def build_04_playbook():
         (308 + 242 * math.cos(math.radians(-46)), 668 + 242 * math.sin(math.radians(-46))),
     ]
     cards_out_svg = []
-    for m_idx, _, _, _, _, cy_card, desc in milestones:
+    for m_idx, _, _, _, _, cy_card, badge, desc in milestones:
         ax, ay = ring_anchors[m_idx]
         is_top = (m_idx == 3)
         card_bg = INK if is_top else WHITE
         card_stroke = BTC if is_top else "#d1d5db"
+        badge_bg = BTC if is_top else INK
+        badge_fg = INK if is_top else BTC
         desc_fg = WHITE if is_top else INK
         cards_out_svg.append(
             f'<g id="{p}-km{m_idx}" opacity="0">'
             f'<path d="M {ax:.1f} {ay:.1f} L 580 {cy_card} L 604 {cy_card}" fill="none" stroke="{BTC}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="6" fill="{INK}" stroke="{WHITE}" stroke-width="2"/>'
             f'<rect x="604" y="{cy_card - 44}" width="408" height="88" rx="18" fill="{card_bg}" stroke="{card_stroke}" stroke-width="3.5"/>'
-            f'<text x="640" y="{cy_card + 11}" font-family="Lato" font-weight="800" font-size="32" fill="{desc_fg}">{desc}</text>'
+            f'<rect x="622" y="{cy_card - 22}" width="104" height="44" rx="10" fill="{badge_bg}"/>'
+            f'<text x="674" y="{cy_card + 9}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="25" fill="{badge_fg}">{badge}</text>'
+            f'<text x="742" y="{cy_card + 9}" font-family="Lato" font-weight="800" font-size="25" fill="{desc_fg}">{desc}</text>'
             f'</g>'
         )
 
@@ -1063,10 +1067,10 @@ CUES = [
     ("pop", 48.43, 0.48),       # Mini circles radiate
     ("pop", 48.87, 0.48),
     ("pop", 49.65, 0.52),       # Open tools Signal bot pill
-    ("pop", 53.85, 0.46),       # First small buy
-    ("pop", 54.60, 0.48),       # Learning
-    ("pop", 55.40, 0.50),       # Seen one full cycle
-    ("chime", 56.20, 0.58),     # Conviction
+    ("pop", 53.85, 0.46),       # Day 1: first small buy
+    ("pop", 54.60, 0.48),       # Year 2: learning
+    ("pop", 55.40, 0.50),       # Year 6: seen one full cycle
+    ("chime", 56.20, 0.58),     # Year 8: conviction
 
     # Scene 05: Crash test (59.8..68.2s)
     ("shock", 60.15, 0.72),     # -70% crash slam
