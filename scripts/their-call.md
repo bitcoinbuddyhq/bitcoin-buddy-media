@@ -27,11 +27,11 @@ At 0:07, as the line hits the bottom, the sound cuts out:
 
 ## 3. The message (0:08 to 0:16)
 
-A dark chat screen. The clock reads **12:07 AM**. Your friend is typing. The only sound is one notification at 0:10.
+A dark chat screen. The clock reads **12:07 AM**. Your friend is typing. It is silent until one notification at 0:10.
 
 - **Your friend:** Bro, what the fuck do I do now?
 
-At 0:13:
+At 0:13, as quiet music comes in:
 
 ```text
 Were they ready
