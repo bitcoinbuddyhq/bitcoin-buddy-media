@@ -794,13 +794,13 @@ def build_04_playbook():
         f'tl.to(["#{p}-hp", "#{p}-play"], {{opacity: 0, duration: 0.3}}, 8.2);',
         f'tl.fromTo("#{p}-ho", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false}}, 8.5);',
         f'tl.fromTo("#{p}-out", {{opacity: 0}}, {{opacity: 1, duration: 0.25, immediateRender: false}}, 8.55);',
-        f'tl.fromTo(["#{p}-kr0", "#{p}-kbtc"], {{opacity: 0, scale: 0.4, transformOrigin: "{rcx}px {rcy}px"}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false}}, 8.85);',
+        f'tl.fromTo(["#{p}-kr0", "#{p}-kbtc"], {{opacity: 0, scale: 0.4, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false}}, 8.85);',
         f'tl.fromTo("#{p}-km0", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 8.98);',
-        f'tl.fromTo("#{p}-kr1", {{opacity: 0, scale: 0.5, transformOrigin: "{rcx}px {rcy}px"}}, {{opacity: 1, scale: 1, duration: 0.38, ease: "power2.out", immediateRender: false}}, 9.6);',
+        f'tl.fromTo("#{p}-kr1", {{opacity: 0, scale: 0.5, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.38, ease: "power2.out", immediateRender: false}}, 9.6);',
         f'tl.fromTo("#{p}-km1", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 9.73);',
-        f'tl.fromTo("#{p}-kr2", {{opacity: 0, scale: 0.65, transformOrigin: "{rcx}px {rcy}px"}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false}}, 10.4);',
+        f'tl.fromTo("#{p}-kr2", {{opacity: 0, scale: 0.65, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false}}, 10.4);',
         f'tl.fromTo("#{p}-km2", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.32, ease: "power2.out", immediateRender: false}}, 10.53);',
-        f'tl.fromTo("#{p}-kr3", {{opacity: 0, scale: 0.72, transformOrigin: "{rcx}px {rcy}px"}}, {{opacity: 1, scale: 1, duration: 0.44, ease: "power2.out", immediateRender: false}}, 11.2);',
+        f'tl.fromTo("#{p}-kr3", {{opacity: 0, scale: 0.72, svgOrigin: "{rcx} {rcy}"}}, {{opacity: 1, scale: 1, duration: 0.44, ease: "power2.out", immediateRender: false}}, 11.2);',
         f'tl.fromTo("#{p}-km3", {{opacity: 0, x: 20}}, {{opacity: 1, x: 0, duration: 0.36, ease: "back.out(1.4)", immediateRender: false}}, 11.33);',
     ])
     return wrap_scene("playbook", "", svg, js)
