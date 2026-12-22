@@ -40,6 +40,8 @@
       <script>
         (function () {
           const tl = gsap.timeline({ paused: true });
+          gsap.set(["#en-mark", "#en-name", "#en-tag", "#en-cta", "#en-handle"], {opacity: 0});
+          gsap.set("#en-div", {scaleX: 0});
           tl.fromTo("#en-card", {opacity: 0, scale: 0.88, y: 24}, {opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "expo.out", immediateRender: false}, 0.15);
           tl.fromTo("#en-mark", {opacity: 0, scale: 0.72}, {opacity: 1, scale: 1, duration: 0.48, ease: "back.out(1.6)", immediateRender: false}, 0.35);
           tl.fromTo("#en-name", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.38, ease: "power2.out", immediateRender: false}, 0.72);

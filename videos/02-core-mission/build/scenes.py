@@ -4,7 +4,7 @@
 Hybrid aesthetic:
   - Scenes 01-02 (0..31s): dark charcoal ground (#141417), bold white + orange typography
   - Scene 03 (31..45s): radial orange-to-white dawn wipe into editorial white (#ffffff)
-  - Scenes 04-05 (45..68.2s): bright editorial white — playbook, 8-year circle outcome, and -70% crash test
+  - Scenes 04-05 (45..68.2s): bright editorial white — playbook, growing understanding, and -70% crash test
   - Scene 06 (68.2..78.7s): editorial white manifesto -> dark ink honey badger rally slide
   - Scene 07 (78.7..85.0s): bright editorial white with dark ink BB end card
 
@@ -200,6 +200,7 @@ def build_01_gap():
 
     js = [
         f'gsap.set("#{p}-h1", {{opacity: 0, y: 18}});',
+        f'gsap.set("#{p}-exbox", {{opacity: 0}});',
         f'tl.fromTo("#{p}-h1", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false}}, 0.1);',
         f'tl.fromTo("#{p}-arc1", {{opacity: 0}}, {{opacity: 0.85, duration: 0.4, ease: "power2.out", immediateRender: false}}, 0.9);',
         f'tl.fromTo("#{p}-coin", {{opacity: 0, scale: 0.4}}, {{opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.7)", immediateRender: false}}, 1.15);',
@@ -455,6 +456,9 @@ def build_02_pitch():
         </div>"""
 
     js = [
+        # Hidden until their tweens start, so nothing shows early and blinks
+        f'gsap.set(["#{p}-intro", "#{p}-pu1", "#{p}-pu2"], {{opacity: 0}});',
+        f'gsap.set("#{p}-puline", {{scaleX: 0}});',
         # Part A (0..3.8s)
         f'tl.fromTo("#{p}-h1", {{opacity: 0, y: 16}}, {{opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false}}, 0.1);',
         f'tl.fromTo("#{p}-intro", {{opacity: 0, scale: 0.94, transformOrigin: "540px 640px"}}, {{opacity: 1, scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false}}, 0.15);',
@@ -644,7 +648,7 @@ def build_03_proof():
     return wrap_scene("proof", "", svg, js)
 
 
-# ---------------------------------------------------------------- Scene 04: The playbook & circle outcome (45.0..59.8s = 14.8s, Editorial White)
+# ---------------------------------------------------------------- Scene 04: The playbook & growing understanding (45.0..59.8s = 14.8s, Editorial White)
 def build_04_playbook():
     p = "pb"
     # 4 mini circles radiating from the Playbook at (540, 585)
@@ -671,17 +675,16 @@ def build_04_playbook():
             f'</g>'
         )
 
-    # 8-year compounding outcome for a bitcoiner following the playbook with their circle:
-    # DAY 1 -> YEAR 2 (Learning) -> YEAR 6 (Seen one full cycle) -> YEAR 8 (Conviction)
+    # Understanding grows in order, with no dates: first small buy, learning, one full cycle, conviction
     rcx, rcy = 308, 668
     milestones = [
-        (0, 56, BTC, BTC, False, 822, "DAY 1", "First small buy"),
-        (1, 118, "#ffd9a8", BTC, False, 704, "YEAR 2", "Learning"),
-        (2, 180, "#ffebd0", BTC, False, 586, "YEAR 6", "Seen one full cycle"),
-        (3, 242, "#fff7eb", BTC, True, 468, "YEAR 8", "Conviction"),
+        (0, 56, BTC, BTC, False, 822, "First small buy"),
+        (1, 118, "#ffd9a8", BTC, False, 704, "Learning"),
+        (2, 180, "#ffebd0", BTC, False, 586, "Seen one full cycle"),
+        (3, 242, "#fff7eb", BTC, True, 468, "Conviction"),
     ]
     rings_svg = []
-    for m_idx, rad, rfill, rstroke, dashed, _, _, _ in reversed(milestones):
+    for m_idx, rad, rfill, rstroke, dashed, _, _ in reversed(milestones):
         dash_attr = ' stroke-dasharray="10 8"' if dashed else ""
         sw = 4 if dashed else (5 if m_idx in (1, 2) else 0)
         rings_svg.append(
@@ -694,22 +697,18 @@ def build_04_playbook():
         (308 + 242 * math.cos(math.radians(-46)), 668 + 242 * math.sin(math.radians(-46))),
     ]
     cards_out_svg = []
-    for m_idx, _, _, _, _, cy_card, badge, desc in milestones:
+    for m_idx, _, _, _, _, cy_card, desc in milestones:
         ax, ay = ring_anchors[m_idx]
         is_top = (m_idx == 3)
         card_bg = INK if is_top else WHITE
         card_stroke = BTC if is_top else "#d1d5db"
-        badge_bg = BTC if is_top else INK
-        badge_fg = INK if is_top else BTC
         desc_fg = WHITE if is_top else INK
         cards_out_svg.append(
             f'<g id="{p}-km{m_idx}" opacity="0">'
             f'<path d="M {ax:.1f} {ay:.1f} L 580 {cy_card} L 604 {cy_card}" fill="none" stroke="{BTC}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="6" fill="{INK}" stroke="{WHITE}" stroke-width="2"/>'
             f'<rect x="604" y="{cy_card - 44}" width="408" height="88" rx="18" fill="{card_bg}" stroke="{card_stroke}" stroke-width="3.5"/>'
-            f'<rect x="622" y="{cy_card - 22}" width="104" height="44" rx="10" fill="{badge_bg}"/>'
-            f'<text x="674" y="{cy_card + 9}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="25" fill="{badge_fg}">{badge}</text>'
-            f'<text x="742" y="{cy_card + 9}" font-family="Lato" font-weight="800" font-size="25" fill="{desc_fg}">{desc}</text>'
+            f'<text x="640" y="{cy_card + 11}" font-family="Lato" font-weight="800" font-size="32" fill="{desc_fg}">{desc}</text>'
             f'</g>'
         )
 
@@ -742,7 +741,7 @@ def build_04_playbook():
             </g>
           </g>
 
-          <!-- Part C (8.5..14.8s): Output of a bitcoiner following the playbook for their circle -->
+          <!-- Part C (8.5..14.8s): Understanding grows while they hold -->
           <g id="{p}-out" opacity="0">
             {''.join(rings_svg)}
             <text id="{p}-kbtc" x="{rcx}" y="{rcy + 18}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="52" fill="{WHITE}" opacity="0">₿</text>
@@ -763,14 +762,16 @@ def build_04_playbook():
           <div class="sub" style="color: {SLATE_DARK};">And handing the playbook to the rest.</div>
         </div>
 
-        <!-- Part C header (8.5..14.8s): Outcome of following the playbook -->
+        <!-- Part C header (8.5..14.8s): Understanding grows while they hold -->
         <div id="{p}-ho" class="hdr" style="opacity: 0;" data-hold>
-          <div style="display: inline-block; background: {INK}; color: {BTC}; font-family: Oswald; font-weight: 700; font-size: 28px; padding: 6px 18px; border-radius: 10px; margin-bottom: 14px; letter-spacing: 2px;">FOLLOW THE PLAYBOOK</div>
           <div class="h1" style="color: {INK}; font-size: 55px;">Understanding grows while they hold.</div>
           <div class="sub" style="color: {SLATE_DARK};">What a bitcoiner builds with their circle.</div>
         </div>"""
 
     js = [
+        # Hidden until their tweens start, so nothing shows early and blinks
+        f'gsap.set(["#{p}-t1", "#{p}-t2", "#{p}-book"], {{opacity: 0}});',
+        f'gsap.set("#{p}-tbar", {{scaleX: 0}});',
         # Part A: Honest selling. Not sermons. (0..2.4s)
         f'tl.fromTo("#{p}-t1", {{opacity: 0, y: 24}}, {{opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false}}, 0.1);',
         f'tl.fromTo("#{p}-t2", {{opacity: 0, y: 24}}, {{opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false}}, 0.45);',
@@ -789,7 +790,7 @@ def build_04_playbook():
     js.extend([
         f'tl.fromTo("#{p}-toolpill", {{opacity: 0, y: 24}}, {{opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false}}, 4.65);',
 
-        # Part C: Outcome of following the playbook (8.5..14.8s = 6.3s calm hold)
+        # Part C: Understanding grows while they hold (8.5..14.8s = 6.3s calm hold)
         f'tl.to(["#{p}-hp", "#{p}-play"], {{opacity: 0, duration: 0.3}}, 8.2);',
         f'tl.fromTo("#{p}-ho", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false}}, 8.5);',
         f'tl.fromTo("#{p}-out", {{opacity: 0}}, {{opacity: 1, duration: 0.25, immediateRender: false}}, 8.55);',
@@ -919,7 +920,7 @@ def build_06_rally():
         <!-- Slide 2 (5.2..10.5s -> 88.7..94.0s): Hard & necessary + Honey badgers -->
         <div id="{p}-s2" style="position: absolute; left: 84px; right: 84px; top: 392px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0;" data-hold>
           <div id="{p}-s2a" style="font-family: Oswald; font-weight: 600; font-size: 56px; line-height: 1.2; color: #ffffff;">
-            We do this not because it's easy,<br/>but because it's hard, and necessary.
+            Helping a friend start isn't easy.<br/>It's hard, and necessary.
           </div>
           <div id="{p}-s2bar" style="width: 170px; height: 7px; border-radius: 4px; background: {BTC}; margin: 42px 0 38px;"></div>
           <div id="{p}-s2b" style="font-family: Oswald; font-weight: 700; font-size: 84px; line-height: 1.08; color: {BTC}; letter-spacing: 0.01em; opacity: 0;">
@@ -928,6 +929,9 @@ def build_06_rally():
         </div>"""
 
     js = [
+        # Hidden until their tweens start, so nothing shows early and blinks
+        f'gsap.set("#{p}-s2a", {{opacity: 0}});',
+        f'gsap.set(["#{p}-s1bar", "#{p}-s2bar"], {{scaleX: 0}});',
         # Slide 1 (0.0..5.2s)
         f'tl.fromTo("#{p}-s1a", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false}}, 0.15);',
         f'tl.fromTo("#{p}-s1bar", {{scaleX: 0}}, {{scaleX: 1, duration: 0.35, ease: "power2.out", immediateRender: false}}, 0.65);',
@@ -986,6 +990,9 @@ def build_06_end():
         </div>"""
 
     js = [
+        # Hidden until their tweens start, so nothing shows early and blinks
+        f'gsap.set(["#{p}-mark", "#{p}-name", "#{p}-tag", "#{p}-cta", "#{p}-handle"], {{opacity: 0}});',
+        f'gsap.set("#{p}-div", {{scaleX: 0}});',
         f'tl.fromTo("#{p}-card", {{opacity: 0, scale: 0.88, y: 24}}, {{opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "expo.out", immediateRender: false}}, 0.15);',
         f'tl.fromTo("#{p}-mark", {{opacity: 0, scale: 0.72}}, {{opacity: 1, scale: 1, duration: 0.48, ease: "back.out(1.6)", immediateRender: false}}, 0.35);',
         f'tl.fromTo("#{p}-name", {{opacity: 0, y: 14}}, {{opacity: 1, y: 0, duration: 0.38, ease: "power2.out", immediateRender: false}}, 0.72);',
@@ -1050,16 +1057,16 @@ CUES = [
     ("shock", 40.68, 0.65),     # Quantum scare wave
     ("chime", 42.20, 0.55),     # Kept buying. Still friends.
 
-    # Scene 04: The playbook & 8-year circle outcome (45.0..59.8s)
+    # Scene 04: The playbook & growing understanding (45.0..59.8s)
     ("whoosh", 45.10, 0.45),    # Honest selling. Not sermons.
     ("whoosh", 47.55, 0.48),    # Playbook opens
     ("pop", 48.43, 0.48),       # Mini circles radiate
     ("pop", 48.87, 0.48),
     ("pop", 49.65, 0.52),       # Open tools Signal bot pill
-    ("pop", 53.85, 0.46),       # Circle outcome: Day 1
-    ("pop", 54.60, 0.48),       # Year 2
-    ("pop", 55.40, 0.50),       # Year 6
-    ("chime", 56.20, 0.58),     # Year 8 Conviction
+    ("pop", 53.85, 0.46),       # First small buy
+    ("pop", 54.60, 0.48),       # Learning
+    ("pop", 55.40, 0.50),       # Seen one full cycle
+    ("chime", 56.20, 0.58),     # Conviction
 
     # Scene 05: Crash test (59.8..68.2s)
     ("shock", 60.15, 0.72),     # -70% crash slam
