@@ -851,9 +851,9 @@ def build_05_test():
     js = [
         # Crash slam (0..2.7s)
         f'tl.fromTo("#{p}-h1", {{opacity: 0, y: 16}}, {{opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false}}, 0.1);',
-        f'tl.fromTo("#{p}-crash", {{opacity: 0, scale: 1.5, transformOrigin: "540px 600px"}}, {{opacity: 1, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false}}, 0.35);',
+        f'tl.fromTo("#{p}-crash", {{opacity: 0, scale: 1.5, svgOrigin: "540 600"}}, {{opacity: 1, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false}}, 0.35);',
         f'tl.fromTo("#{p}-ring", {{opacity: 0.9, attr: {{r: 30, "stroke-width": 36}}}}, {{opacity: 0, attr: {{r: 520, "stroke-width": 6}}, duration: 1.2, ease: "power2.out", immediateRender: false}}, 0.4);',
-        f'tl.to("#{p}-crash", {{opacity: 0, scale: 0.8, transformOrigin: "540px 600px", duration: 0.3}}, 2.4);',
+        f'tl.to("#{p}-crash", {{opacity: 0, scale: 0.8, svgOrigin: "540 600", duration: 0.3}}, 2.4);',
 
         # Cards A & B (2.7..8.4s -> Card B holds a calm 3.3s!)
         f'tl.fromTo("#{p}-cards", {{opacity: 0}}, {{opacity: 1, duration: 0.25, immediateRender: false}}, 2.7);',
