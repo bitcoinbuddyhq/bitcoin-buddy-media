@@ -12,7 +12,7 @@ Thousands of bitcoiners understand inflation, fiat money and why sound money mat
 
 Imagine a phone launch where the presenter spends the whole hour on the physics inside the phone. That is how most bitcoiners pitch: monetary history, the fall of empires, Austrian economics. They ask a regular person to study for a hundred hours before buying anything, and then call them stupid when they don't.
 
-A few bitcoiners do it differently, and it works. One we know has helped more than 50 people start, over the years, never as a job. Another has helped about 20 friends start: through the recent quantum-computing scare, their circle kept buying, and they are all still friends. We know more who do the same.
+A few bitcoiners do it differently, and it works. One we know has helped more than 50 people start, over the years, never as a job. Another has helped about 40 friends start: through the recent quantum-computing scare, their circle kept buying, and they are all still friends. We know more who do the same.
 
 Now imagine thousands of bitcoiners helping their friends start tomorrow, instead of preaching. That is how bitcoin is supposed to spread: not through corporations and governments, but one trusted person at a time.
 
