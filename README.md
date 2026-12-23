@@ -6,7 +6,7 @@ Today most people meet bitcoin through big exchanges that ask for their identity
 
 **Our north star:** any careful bitcoiner can help a friend buy a little bitcoin, understand it, and make their own choices through a crash.
 
-**How:** a few bitcoiners already do this well. One has helped more than 50 people start, over the years. Another has helped about 20 friends start: through the recent quantum-computing scare, their circle kept buying, and they are all still friends. We are writing down how they do it, and handing it to the rest.
+**How:** a few bitcoiners already do this well. One has helped more than 50 people start, over the years. Another has helped about 40 friends start: through the recent quantum-computing scare, their circle kept buying, and they are all still friends. We are writing down how they do it, and handing it to the rest.
 
 ## Honest selling, not sermons
 
