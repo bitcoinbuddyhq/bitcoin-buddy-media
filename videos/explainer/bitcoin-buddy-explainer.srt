@@ -1,0 +1,171 @@
+1
+00:00:00,550 --> 00:00:02,110
+You're the bitcoin friend.
+
+2
+00:00:02,150 --> 00:00:04,410
+And today, somebody finally asks.
+
+3
+00:00:04,450 --> 00:00:06,668
+FRIEND: So… should I get some bitcoin?
+
+4
+00:00:06,750 --> 00:00:07,960
+So you tell them.
+
+5
+00:00:08,000 --> 00:00:09,260
+Everything.
+
+6
+00:00:09,300 --> 00:00:10,600
+[A long lecture on the history of money begins]
+
+7
+00:00:10,660 --> 00:00:11,687
+Rome.
+
+8
+00:00:11,740 --> 00:00:12,734
+Gold.
+
+9
+00:00:12,800 --> 00:00:14,660
+Austrian economics.
+
+10
+00:00:14,700 --> 00:00:16,080
+A hundred hours of homework,
+
+11
+00:00:16,120 --> 00:00:17,960
+before they've bought a thing.
+
+12
+00:00:18,000 --> 00:00:19,410
+And you lose them.
+
+13
+00:00:19,450 --> 00:00:20,831
+BITCOIN FRIEND: Hello?
+
+14
+00:00:20,900 --> 00:00:24,060
+Most people meet bitcoin at a big exchange instead.
+
+15
+00:00:24,100 --> 00:00:25,660
+It asks for their ID,
+
+16
+00:00:25,700 --> 00:00:27,110
+watches every trade,
+
+17
+00:00:27,150 --> 00:00:29,071
+and holds their coins.
+
+18
+00:00:29,500 --> 00:00:31,710
+But bitcoin is peer-to-peer cash.
+
+19
+00:00:31,750 --> 00:00:34,322
+It should spread from person to person.
+
+20
+00:00:34,600 --> 00:00:36,560
+So we're building two things.
+
+21
+00:00:36,600 --> 00:00:38,160
+First, a bot.
+
+22
+00:00:38,200 --> 00:00:40,710
+Some bitcoiners already sell to friends and family,
+
+23
+00:00:40,750 --> 00:00:42,820
+and juggle it all by hand.
+
+24
+00:00:42,860 --> 00:00:45,560
+With the bot, friends order on Signal.
+
+25
+00:00:45,600 --> 00:00:46,960
+It keeps track of who paid,
+
+26
+00:00:47,000 --> 00:00:48,300
+and who's owed what.
+
+27
+00:00:48,340 --> 00:00:50,660
+It's built to run on your spare Android phone,
+
+28
+00:00:50,700 --> 00:00:52,860
+with no company in the middle.
+
+29
+00:00:52,900 --> 00:00:54,460
+Second, a playbook.
+
+30
+00:00:54,500 --> 00:00:57,310
+Because no bot can have the conversation for you.
+
+31
+00:00:57,350 --> 00:01:00,160
+It's being written from the best of the orange-pillers.
+
+32
+00:01:00,200 --> 00:01:02,984
+One has helped about 40 friends start.
+
+33
+00:01:03,200 --> 00:01:05,398
+Then came the quantum scare.
+
+34
+00:01:06,150 --> 00:01:07,910
+ONE OF THEM: Is bitcoin broken?
+
+35
+00:01:07,950 --> 00:01:08,950
+[Everyone gets nervous]
+
+36
+00:01:09,000 --> 00:01:11,019
+All of them are still holding.
+
+37
+00:01:11,900 --> 00:01:14,360
+And not one friendship got strained.
+
+38
+00:01:14,400 --> 00:01:15,800
+[They pose for a group photo]
+
+39
+00:01:15,850 --> 00:01:18,936
+We're writing down how, so you can do it too.
+
+40
+00:01:19,700 --> 00:01:21,918
+FRIEND: So… should I get some bitcoin?
+
+41
+00:01:22,100 --> 00:01:23,647
+BITCOIN FRIEND: Let's talk.
+
+42
+00:01:24,640 --> 00:01:25,960
+Bitcoin Buddy.
+
+43
+00:01:26,000 --> 00:01:29,298
+If you're the bitcoin friend, our DMs are open.
