@@ -1,0 +1,19 @@
+[
+ {"id": "n1", "file": "n1", "who": "n", "voice": "af_heart", "speed": 1.04, "text": "You're the bitcoin friend. And today, somebody finally asks."},
+ {"id": "b1", "file": "little-1", "who": "b", "voice": "am_puck", "speed": 1.0, "text": "So… should I get some bitcoin?"},
+ {"id": "n2", "file": "n2", "who": "n", "voice": "af_heart", "speed": 1.04, "text": "So you tell them. Everything. Rome. Gold. Austrian economics. A hundred hours of homework, before they've bought a thing."},
+ {"id": "n3", "file": "n3", "who": "n", "voice": "af_heart", "speed": 1.0, "text": "And you lose them."},
+ {"id": "B1", "file": "big-1", "who": "B", "voice": "am_fenrir", "speed": 1.2, "text": "Okay, so! Rome. Nero takes the silver out of the denarius, and nobody notices, right? Then gold. Then nineteen seventy-one. Then Carl Menger, marginal utility, time preference, and that brings us back to the denarius, which is basically the whole story, because if you think about it, money is really just…"},
+ {"id": "B3", "file": "big-3", "who": "B", "voice": "am_fenrir", "speed": 0.95, "text": "Hello?"},
+ {"id": "n4", "file": "n4", "who": "n", "voice": "af_heart", "speed": 1.06, "text": "Most people meet bitcoin at a big exchange instead. It asks for their ID, watches every trade, and holds their coins."},
+ {"id": "n5", "file": "n5", "who": "n", "voice": "af_heart", "speed": 1.04, "text": "But bitcoin is peer-to-peer cash. It should spread from person to person. So we're building two things."},
+ {"id": "n6", "file": "n6", "who": "n", "voice": "af_heart", "speed": 1.07, "text": "First, a bot. Some bitcoiners already sell to friends and family, and juggle it all by hand. With the bot, friends order on Signal. It keeps track of who paid, and who's owed what. It's built to run on your spare Android phone, with no company in the middle."},
+ {"id": "n7", "file": "n7", "who": "n", "voice": "af_heart", "speed": 1.06, "text": "Second, a playbook. Because no bot can have the conversation for you. It's being written from the best of the orange-pillers. One has helped about forty friends start."},
+ {"id": "n8", "file": "n8", "who": "n", "voice": "af_heart", "speed": 1.03, "text": "Then came the quantum scare."},
+ {"id": "b2", "file": "little-2", "who": "b", "voice": "am_puck", "speed": 1.0, "text": "Is bitcoin broken?"},
+ {"id": "n9", "file": "n9", "who": "n", "voice": "af_heart", "speed": 1.03, "text": "All of them are still holding. And not one friendship got strained."},
+ {"id": "n9b", "file": "n9b", "who": "n", "voice": "af_heart", "speed": 1.05, "text": "We're writing down how, so you can do it too."},
+ {"id": "b3", "file": "little-3", "who": "b", "voice": "am_puck", "speed": 1.0, "text": "So… should I get some bitcoin?"},
+ {"id": "B2", "file": "big-2", "who": "B", "voice": "am_fenrir", "speed": 1.0, "text": "Let's talk."},
+ {"id": "n10", "file": "n10", "who": "n", "voice": "af_heart", "speed": 1.0, "text": "Bitcoin Buddy. If you're the bitcoin friend, our DMs are open."}
+]
