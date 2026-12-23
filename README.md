@@ -37,5 +37,5 @@ If you are the bitcoin friend in your circle, our DMs are open.
 - [posts.md](posts.md): what we have posted.
 - [videos/01-launch-video/](videos/01-launch-video/): the launch video and its source.
 - [videos/02-playbook/](videos/02-playbook/): the playbook video and its source.
-- [videos/explainer/](videos/explainer/): a 90-second animated explainer and its source.
+- [videos/03-explainer/](videos/03-explainer/): a 90-second animated explainer and its source.
 - [docs/history/](docs/history/): earlier versions of this page.
